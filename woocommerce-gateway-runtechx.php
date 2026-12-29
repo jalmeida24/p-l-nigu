@@ -182,8 +182,7 @@ function woocommerce_gateway_run_techx() {
 				# Example URL
 				# https://app-run_techx-wp-dev.azurewebsites.net/wp-json/getorderstatus/v1/getstatus
 				$rawData =  file_get_contents("php://input");
-				$filename = ABSPATH . "/log.txt";
-				file_put_contents($filename, $rawData);
+				wc_get_logger()->debug($rawData, ['source' => 'run_techx-webhook']);
 
 				$rawDatadecoded = json_decode($rawData, true); 
 				$orderid = $rawDatadecoded['id'];

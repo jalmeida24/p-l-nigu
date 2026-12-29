@@ -64,8 +64,9 @@ class WC_Gateway_GPO extends WC_Payment_Gateway
 
 		?>
 		<div id="custom_input">
-			<p class="form-row form-row-wide">
-				<input type="text" class="input-text" name="gpo_mobile" id="gpo_mobile"
+			<p class="form-row form-row-wide validate-required">
+				<label for="gpo_mobile"><?php _e('Mobile Number', 'woocommerce-gateway-run_techx'); ?> <span class="required">*</span></label>
+				<input type="text" class="input-text" name="gpo_mobile" id="gpo_mobile" required="required"
 					placeholder="<?php _e('Mobile Number', 'woocommerce-gateway-run_techx'); ?>" value="">
 			</p>
 		</div>
@@ -79,6 +80,11 @@ class WC_Gateway_GPO extends WC_Payment_Gateway
 	public function process_payment($order_id)
 	{
 		if (isset($_POST['payment_method']) && $_POST['payment_method'] !== self::ID) {
+			return;
+		}
+
+		if (empty($_POST['gpo_mobile'])) {
+			wc_add_notice(__('Please add your mobile number', 'woocommerce-gateway-run_techx'), 'error');
 			return;
 		}
 

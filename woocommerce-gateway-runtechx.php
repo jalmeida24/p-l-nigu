@@ -53,7 +53,7 @@ function woocommerce_run_techx_missing_wc_notice() {
 }
 
 function woocommerce_run_techx_wc_not_supported() {
-	echo '<div class="error"><p><strong>' . sprintf( esc_html__( 'RunTechx requires WooCommerce %1$s or greater to be installed and active. WooCommerce %2$s is no longer supported.', 'woocommerce-gateway-run_techx' ), WC_STRIPE_MIN_WC_VER, WC_VERSION ) . '</strong></p></div>';
+	echo '<div class="error"><p><strong>' . sprintf( esc_html__( 'RunTechx requires WooCommerce %1$s or greater to be installed and active. WooCommerce %2$s is no longer supported.', 'woocommerce-gateway-run_techx' ), WC_RUNTECHX_MIN_WC_VER, WC_VERSION ) . '</strong></p></div>';
 }
 function woocommerce_run_techx_php_not_supported() {
 	echo '<div class="error"><p><strong>' . sprintf( esc_html__( 'RunTechx requires PHP %1$s or greater to work plugin smoothly.', 'woocommerce-gateway-run_techx' ), WC_RUNTECHX_MIN_PHP_VER ) . '</strong></p></div>';
@@ -177,50 +177,63 @@ function woocommerce_gateway_run_techx() {
 				return $methods;
 			}
 			public function get_order_data() {
-				static $code = 200;
-
 				# Example URL
 				# https://app-run_techx-wp-dev.azurewebsites.net/wp-json/getorderstatus/v1/getstatus
 				$rawData =  file_get_contents("php://input");
 				wc_get_logger()->debug($rawData, ['source' => 'run_techx-webhook']);
 
-				$rawDatadecoded = json_decode($rawData, true); 
-				$orderid = $rawDatadecoded['id'];
-				$responseStatus = $rawDatadecoded['responseStatus']['successful'];
-				$scode = $rawDatadecoded['responseStatus']['code'];
-				$responsemessage = $rawDatadecoded['responseStatus']['message'];
-				
-				$args = array(
-					'meta_key' => 'order_id', 
-					'meta_value' => $orderid, 
-					'meta_compare' => '=', 
-					'return' => 'ids', 
-				);
-				$orders = wc_get_orders($args);
-				
-				$orderid = $orders['0'];
-				$order = wc_get_order($orderid);
-				
-				if($responseStatus)
-                {
-                    	$order->update_status("completed", __($responsemessage, 'woocommerce-gateway-run_techx'));
-                }
-				else if (!$responseStatus) {
-					$order->update_status("cancelled", __($responsemessage, 'woocommerce-gateway-run_techx'));
+				$rawDatadecoded = json_decode($rawData, true);
+
+				if (! is_array($rawDatadecoded) || empty($rawDatadecoded['id'])) {
+					http_response_code(400);
+					exit;
 				}
-				else{
+
+				$orderid = $rawDatadecoded['id'];
+				$responseStatus = isset($rawDatadecoded['responseStatus']['successful']) ? $rawDatadecoded['responseStatus']['successful'] : null;
+				$responsemessage = isset($rawDatadecoded['responseStatus']['message']) ? $rawDatadecoded['responseStatus']['message'] : '';
+
+				$orders = wc_get_orders(array(
+					'meta_key' => 'order_id',
+					'meta_value' => $orderid,
+					'meta_compare' => '=',
+					'return' => 'ids',
+				));
+
+				if (empty($orders)) {
+					http_response_code(404);
+					exit;
+				}
+
+				$order = wc_get_order($orders[0]);
+
+				if (! $order) {
+					http_response_code(404);
+					exit;
+				}
+
+				if ($responseStatus) {
+					$order->update_status("completed", __($responsemessage, 'woocommerce-gateway-run_techx'));
+				} elseif ($responseStatus === false) {
+					$order->update_status("cancelled", __($responsemessage, 'woocommerce-gateway-run_techx'));
+				} else {
 					$order->update_status("processing", __($responsemessage, 'woocommerce-gateway-run_techx'));
 				}
-                
-				http_response_code($code);exit;
-			}	
+
+				http_response_code(200);
+				exit;
+			}
 		
 			public function register_routes() {
 				register_rest_route(
 					'getorderstatus/v1', '/getstatus', [
 						'methods' => 'POST',
-						'callback' => [$this, 'get_order_data'],       
-						'permission_callback' => '__return_true' // Torna a rota pública
+						'callback' => [$this, 'get_order_data'],
+						// Intencionalmente pública (sem assinatura/token) para facilitar os testes.
+						// TODO antes de produção: autenticar este endpoint (HMAC com segredo
+						// partilhado, token, ou allowlist de IP do emissor), para impedir que
+						// qualquer pedido externo possa alterar o estado de uma encomenda.
+						'permission_callback' => '__return_true'
 					]
 				);
 			}

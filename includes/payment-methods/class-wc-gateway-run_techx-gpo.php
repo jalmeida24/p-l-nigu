@@ -23,8 +23,8 @@ class WC_Gateway_GPO extends WC_Payment_Gateway
 	public function __construct()
 	{
 		$this->id = self::ID;
-		$this->method_title = __('AppyPay Multicaixa Express (GPO)', 'woocommerce-gateway-appypay');
-		$this->method_description = __('Allows payments with custom gateway.', 'woocommerce-gateway-appypay');
+		$this->method_title = __('AppyPay Multicaixa Express (GPO)', 'woocommerce-gateway-run_techx');
+		$this->method_description = __('Allows payments with custom gateway.', 'woocommerce-gateway-run_techx');
 		$this->init_form_fields();
 		$this->init_settings();
 		$this->has_fields = true;
@@ -66,14 +66,14 @@ class WC_Gateway_GPO extends WC_Payment_Gateway
 		<div id="custom_input">
 			<p class="form-row form-row-wide">
 				<input type="text" class="input-text" name="gpo_mobile" id="gpo_mobile"
-					placeholder="<?php _e('Mobile Number', 'woocommerce-gateway-appypay'); ?>" value="">
+					placeholder="<?php _e('Mobile Number', 'woocommerce-gateway-run_techx'); ?>" value="">
 			</p>
 		</div>
 		<?php
 	}
 	public function display_webhook_description()
 	{
-		$description = __('You must add the following webhook endpoint <b>' . site_url("/wp-json/getorderstatus/v1/getstatus") . '</b> to your AppyPay account settings ', 'woocommerce-gateway-stripe');
+		$description = __('You must add the following webhook endpoint <b>' . site_url("/wp-json/getorderstatus/v1/getstatus") . '</b> to your AppyPay account settings ', 'woocommerce-gateway-run_techx');
 		return $description;
 	}
 	public function process_payment($order_id)

@@ -33,7 +33,7 @@ class WC_AppyPay_GPO_Blocks_Support extends AbstractPaymentMethodType {
 				'1.0.0',
 				true
 			);
-			wp_set_script_translations( $handle, 'woocommerce-gateway-appypay' );
+			wp_set_script_translations( $handle, 'woocommerce-gateway-run_techx' );
 		}
 
 		return [ $handle ];
@@ -44,8 +44,8 @@ class WC_AppyPay_GPO_Blocks_Support extends AbstractPaymentMethodType {
 			'title'              => $this->gateway->title,
 			'description'        => $this->gateway->description,
 			'icon'               => $this->gateway->icon,
-			'mobileLabel'        => __( 'Mobile Number', 'woocommerce-gateway-appypay' ),
-			'mobileRequiredText' => __( 'Please add your mobile number', 'woocommerce-gateway-appypay' ),
+			'mobileLabel'        => __( 'Mobile Number', 'woocommerce-gateway-run_techx' ),
+			'mobileRequiredText' => __( 'Please add your mobile number', 'woocommerce-gateway-run_techx' ),
 		];
 	}
 }

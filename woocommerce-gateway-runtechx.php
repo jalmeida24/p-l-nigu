@@ -5,7 +5,7 @@
  * Description: Take payments on your store using RunTechx.
  * Author: WooCommerce
  * Author URI: https://woocommerce.com/
- * Version: 3.1.2
+ * Version: 3.2.0
  * Requires at least: 5.7
  * Tested up to: 6.0
  * WC requires at least: 6.2

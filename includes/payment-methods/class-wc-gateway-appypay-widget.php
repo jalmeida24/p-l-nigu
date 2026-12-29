@@ -22,8 +22,8 @@ class WC_Gateway_Widget extends WC_Payment_Gateway {
 
 	public function __construct() {
 		$this->id                 = self::ID;
-		$this->method_title       = __( 'AppyPay Payment Widget', 'woocommerce-gateway-appypay' );
-		$this->method_description = __( 'Allows payments through the embedded AppyPay payment widget.', 'woocommerce-gateway-appypay' );
+		$this->method_title       = __( 'AppyPay Payment Widget', 'woocommerce-gateway-run_techx' );
+		$this->method_description = __( 'Allows payments through the embedded AppyPay payment widget.', 'woocommerce-gateway-run_techx' );
 		$this->init_form_fields();
 		$this->init_settings();
 		$this->has_fields = false;
@@ -49,14 +49,14 @@ class WC_Gateway_Widget extends WC_Payment_Gateway {
 	}
 
 	public function display_webhook_description() {
-		$description = __( 'You must add the following webhook endpoint <b>' . site_url( "/wp-json/getorderstatus/v1/getstatus" ) . '</b> to your AppyPay account settings ', 'woocommerce-gateway-stripe' );
+		$description = __( 'You must add the following webhook endpoint <b>' . site_url( "/wp-json/getorderstatus/v1/getstatus" ) . '</b> to your AppyPay account settings ', 'woocommerce-gateway-run_techx' );
 		return $description;
 	}
 
 	public function process_payment( $order_id ) {
 		$order = wc_get_order( $order_id );
 
-		$order->update_status( 'on-hold', __( 'Waiting for confirmation via AppyPay payment widget.', 'woocommerce-gateway-appypay' ) );
+		$order->update_status( 'on-hold', __( 'Waiting for confirmation via AppyPay payment widget.', 'woocommerce-gateway-run_techx' ) );
 
 		return array(
 			'result'   => 'success',
@@ -68,7 +68,7 @@ class WC_Gateway_Widget extends WC_Payment_Gateway {
 		$order = wc_get_order( $order_id );
 
 		if ( empty( $this->widget_script_url ) || empty( $this->payment_method ) ) {
-			echo '<p>' . esc_html__( 'AppyPay payment widget is not fully configured. Please contact the store.', 'woocommerce-gateway-appypay' ) . '</p>';
+			echo '<p>' . esc_html__( 'AppyPay payment widget is not fully configured. Please contact the store.', 'woocommerce-gateway-run_techx' ) . '</p>';
 			return;
 		}
 

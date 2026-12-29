@@ -33,7 +33,7 @@ class WC_AppyPay_Widget_Blocks_Support extends AbstractPaymentMethodType {
 				'1.0.0',
 				true
 			);
-			wp_set_script_translations( $handle, 'woocommerce-gateway-appypay' );
+			wp_set_script_translations( $handle, 'woocommerce-gateway-run_techx' );
 		}
 
 		return [ $handle ];

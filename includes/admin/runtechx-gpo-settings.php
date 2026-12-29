@@ -7,8 +7,8 @@ return apply_filters(
 	'wc_run_techx_gpo_settings',
 	[
 		'gpo_enabled'     => [
-			'title'       => __( 'Enable/Disable', 'woocommerce-gateway-appypay' ),
-			'label'       => __( 'Enable Payment Method', 'woocommerce-gateway-appypay' ),
+			'title'       => __( 'Enable/Disable', 'woocommerce-gateway-run_techx' ),
+			'label'       => __( 'Enable Payment Method', 'woocommerce-gateway-run_techx' ),
 			'type'        => 'checkbox',
 			'description' => '',
 			'default'     => 'no',
@@ -119,7 +119,7 @@ return apply_filters(
 			'desc_tip'    => true,
 		],	
 		'webhook'     => [
-			'title'       => __( 'Webhook Endpoints', 'woocommerce-gateway-stripe' ),
+			'title'       => __( 'Webhook Endpoints', 'woocommerce-gateway-run_techx' ),
 			'type'        => 'title',
 			/* translators: webhook URL */
 			'description' => $this->display_webhook_description(),
